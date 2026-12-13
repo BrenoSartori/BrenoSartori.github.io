@@ -10,6 +10,8 @@ import { SITE } from '../site';
 interface Props { titulo?: string; descricao?: string }
 const { titulo, descricao = SITE.frase } = Astro.props;
 const inicio = Astro.url.pathname === '/';
+const tituloPagina = titulo ? `${titulo} · ${SITE.nome}` : SITE.nome;
+const endereco = new URL(Astro.url.pathname, Astro.site);
 
 // O GitHub Pages não permite cabeçalhos HTTP, então a política vai no HTML.
 // Vale só no site compilado: o servidor de desenvolvimento usa scripts embutidos.
@@ -46,7 +48,16 @@ const nuvens = ['left:-4%;top:250px', 'left:74%;top:420px;width:380px', 'left:8%
     <meta name="description" content={descricao} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline src="/tema.js"></script>
-    <title>{titulo ? `${titulo} · ${SITE.nome}` : SITE.nome}</title>
+    <title>{tituloPagina}</title>
+    <link rel="canonical" href={endereco} />
+    <!-- Prévia do link no LinkedIn e em outras redes. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={SITE.nome} />
+    <meta property="og:title" content={tituloPagina} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={endereco} />
+    <meta name="twitter:card" content="summary" />
   </head>
   <body>
     <div class="pagina">
@@ -70,7 +81,7 @@ const nuvens = ['left:-4%;top:250px', 'left:74%;top:420px;width:380px', 'left:8%
       </div>
       <div class="conteudo">
         <header class="topo vidro">
-          <a class="marca" href="/"><span aria-hidden="true"></span>{SITE.nome}</a>
+          <a class="marca" href="/">{SITE.nome}</a>
           <nav>
             <a href="/" aria-current={inicio ? 'page' : undefined}>Início</a>
             <a href="#sobre">Sobre</a>
@@ -80,7 +91,9 @@ const nuvens = ['left:-4%;top:250px', 'left:74%;top:420px;width:380px', 'left:8%
             </button>
           </nav>
         </header>
-        <slot />
+        <main>
+          <slot />
+        </main>
         <footer class="rodape vidro" id="sobre">
           <h2>Sobre</h2>
           <p>{SITE.frase}</p>

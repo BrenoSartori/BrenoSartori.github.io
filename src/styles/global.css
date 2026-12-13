@@ -27,6 +27,8 @@ a:hover { color: var(--tinta); }
 }
 .conteudo { max-width: 1120px; margin: 0 auto; padding: 28px 20px 180px; display: flex; flex-direction: column; gap: 28px; }
 
+main { display: flex; flex-direction: column; gap: 28px; }
+
 .vidro {
   background: var(--vidro);
   backdrop-filter: var(--desfoque);
@@ -37,7 +39,6 @@ a:hover { color: var(--tinta); }
 
 .topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px 12px 24px; border-radius: 40px; }
 .marca { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 800; font-size: 20px; color: var(--tinta); text-decoration: none; }
-.marca span { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0 8%, #8fe6ff 30%, #0a84d0 75%, #046a3f 100%); box-shadow: 0 3px 8px rgba(4, 80, 130, 0.4); }
 .topo nav { display: flex; flex-wrap: wrap; gap: 6px; }
 .topo nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 700; color: var(--tinta); text-decoration: none; }
 .topo nav a[aria-current='page'], .filtros button[aria-pressed='true'] {

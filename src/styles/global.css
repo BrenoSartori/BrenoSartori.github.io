@@ -80,3 +80,4 @@ main { display: flex; flex-direction: column; gap: 28px; }
 
 .rodape { padding: 28px 32px; border-radius: 28px; }
 .rodape p { margin: 0; line-height: 1.6; }
+.rodape p + p { margin-top: 12px; }

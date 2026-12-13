@@ -96,7 +96,7 @@ const nuvens = ['left:-4%;top:250px', 'left:74%;top:420px;width:380px', 'left:8%
         </main>
         <footer class="rodape vidro" id="sobre">
           <h2>Sobre</h2>
-          <p>{SITE.frase}</p>
+          {SITE.sobre.map((paragrafo) => <p>{paragrafo}</p>)}
         </footer>
       </div>
     </div>

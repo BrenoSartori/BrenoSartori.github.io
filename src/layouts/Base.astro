@@ -1,19 +1,36 @@
 ---
+import '@fontsource/nunito-sans/400.css';
+import '@fontsource/nunito-sans/400-italic.css';
+import '@fontsource/nunito-sans/700.css';
+import '@fontsource/nunito-sans/800.css';
 import '../styles/global.css';
 import { SITE } from '../site';
 
 interface Props { titulo?: string; descricao?: string }
 const { titulo, descricao = SITE.frase } = Astro.props;
 const inicio = Astro.url.pathname === '/';
+
+// O GitHub Pages não permite cabeçalhos HTTP, então a política vai no HTML.
+// Vale só no site compilado: o servidor de desenvolvimento usa scripts embutidos.
+const csp = [
+  "default-src 'self'",
+  "img-src 'self' data:",
+  "style-src 'self' 'unsafe-inline'",
+  "script-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
 ---
 <!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={descricao} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,700;0,800;1,400&display=swap" />
     <title>{titulo ? `${titulo} · ${SITE.nome}` : SITE.nome}</title>
   </head>
   <body>

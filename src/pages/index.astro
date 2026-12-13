@@ -1,30 +1,48 @@
 ---
----
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Blog em construção</title>
-  </head>
-  <body>
-    <main>
-      <h1>Em construção</h1>
-      <p>Em breve: projetos, livros e devaneios.</p>
-    </main>
-  </body>
-</html>
+import Base from '../layouts/Base.astro';
+import { CATEGORIAS } from '../site';
+import { SITE } from '../site';
+import { formatarData, listarPosts } from '../posts';
 
-<style>
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    text-align: center;
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    color: #06304f;
-    background: linear-gradient(180deg, #2a9df0, #e2f8ff 60%, #d4f5a8);
-  }
-</style>
+const posts = await listarPosts();
+---
+<Base>
+  <section class="destaque vidro">
+    <h1>Projetos, livros e devaneios</h1>
+    <p>{SITE.frase}</p>
+  </section>
+
+  <div class="filtros vidro" role="group" aria-label="Filtrar por categoria">
+    {['Tudo', ...CATEGORIAS].map((nome) => (
+      <button type="button" data-filtro={nome} aria-pressed={nome === 'Tudo' ? 'true' : 'false'}>{nome}</button>
+    ))}
+  </div>
+
+  <div class="grade">
+    {posts.map((post) => (
+      <article class="cartao vidro" data-categoria={post.data.categoria}>
+        <div class="capa" aria-hidden="true"></div>
+        <p class="meta"><span>{post.data.categoria}{post.data.rascunho && ' · rascunho'}</span><span>{formatarData(post.data.data)}</span></p>
+        <h2><a href={`/posts/${post.id}/`}>{post.data.titulo}</a></h2>
+        <p>{post.data.resumo}</p>
+      </article>
+    ))}
+  </div>
+
+  <p class="rodape vidro" id="vazio" hidden={posts.length > 0}>Os primeiros textos estão a caminho.</p>
+</Base>
+
+<script>
+  const botoes = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  const cartoes = document.querySelectorAll<HTMLElement>('.cartao');
+  const vazio = document.getElementById('vazio')!;
+
+  botoes.forEach((botao) =>
+    botao.addEventListener('click', () => {
+      const filtro = botao.dataset.filtro;
+      botoes.forEach((b) => b.setAttribute('aria-pressed', String(b === botao)));
+      cartoes.forEach((c) => (c.hidden = filtro !== 'Tudo' && c.dataset.categoria !== filtro));
+      vazio.hidden = [...cartoes].some((c) => !c.hidden);
+    }),
+  );
+</script>

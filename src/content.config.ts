@@ -11,7 +11,8 @@ const posts = defineCollection({
     data: z.coerce.date(),
     categoria: z.enum(CATEGORIAS),
     tags: z.array(z.string()).default([]),
-    // Rascunhos aparecem só no seu computador, nunca no site publicado.
+    // Rascunhos não vão para o site, mas o arquivo commitado fica visível no GitHub.
+    // Para manter o texto privado, guarde-o em posts/rascunhos/.
     rascunho: z.boolean().default(false),
     // Só para leituras.
     autor: z.string().optional(),

@@ -1,3 +1,6 @@
+# textos que ainda não podem ser públicos
+src/content/posts/rascunhos/
+
 # build output
 dist/
 # generated types

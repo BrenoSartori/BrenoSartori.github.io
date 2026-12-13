@@ -43,6 +43,8 @@ const posts = await listarPosts();
       botoes.forEach((b) => b.setAttribute('aria-pressed', String(b === botao)));
       cartoes.forEach((c) => (c.hidden = filtro !== 'Tudo' && c.dataset.categoria !== filtro));
       vazio.hidden = [...cartoes].some((c) => !c.hidden);
+      // Só muda o aviso quando há posts, mas nenhum na categoria escolhida.
+      if (cartoes.length) vazio.textContent = 'Ainda não há textos nesta categoria.';
     }),
   );
 </script>

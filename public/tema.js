@@ -14,6 +14,8 @@
   aplicar(atual());
   sistema.addEventListener('change', () => aplicar(atual()));
   document.addEventListener('DOMContentLoaded', () => aplicar(atual()));
+  // O "voltar" do navegador pode restaurar a página com o tema antigo.
+  window.addEventListener('pageshow', () => aplicar(atual()));
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.botao-tema')) return;
     const novo = raiz.dataset.tema === 'escuro' ? 'claro' : 'escuro';

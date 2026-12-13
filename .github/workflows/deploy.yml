@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# Um deploy por vez, para um antigo não sobrescrever um mais novo.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest

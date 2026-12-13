@@ -1,0 +1,81 @@
+/* Modo escuro: Frutiger Aero Night */
+.noite { display: none; }
+
+:root[data-tema='escuro'] {
+  color-scheme: dark;
+  --tinta: #eaf6ff;
+  --link: #8fd8ff;
+  --vidro: rgba(14, 34, 82, 0.48);
+}
+[data-tema='escuro'] body { background: linear-gradient(180deg, #030720 0%, #081a4a 30%, #0d3570 58%, #0f5677 80%, #0d5a55 100%); }
+[data-tema='escuro'] .noite { display: block; }
+
+[data-tema='escuro'] .vidro {
+  border-color: rgba(160, 215, 255, 0.32);
+  box-shadow: inset 0 1px 1px rgba(200, 235, 255, 0.55), inset 0 -10px 24px rgba(80, 170, 255, 0.12), 0 14px 34px rgba(0, 3, 20, 0.5);
+}
+[data-tema='escuro'] .leitura { background: rgba(9, 22, 56, 0.9); }
+[data-tema='escuro'] .filtros button { background: rgba(120, 190, 255, 0.14); border-color: rgba(160, 215, 255, 0.35); }
+[data-tema='escuro'] .filtros button[aria-pressed='true'],
+[data-tema='escuro'] .topo nav a[aria-current='page'] { background: linear-gradient(180deg, #1d7fc4, #0a5a99 55%, #083f75); }
+[data-tema='escuro'] .texto blockquote { background: linear-gradient(180deg, #14336b, #102a5a); }
+[data-tema='escuro'] .tags li { background: #16376f; }
+[data-tema='escuro'] .capa { filter: brightness(0.75) saturate(1.1); box-shadow: inset 0 18px 28px rgba(190, 230, 255, 0.3); }
+
+[data-tema='escuro'] .onda-alta { fill: rgba(90, 150, 255, 0.12); }
+[data-tema='escuro'] .onda-baixa { fill: rgba(60, 240, 200, 0.13); }
+[data-tema='escuro'] .colina-fundo { fill: #0f4a45; }
+[data-tema='escuro'] .colina-frente { fill: #07302f; }
+[data-tema='escuro'] .bolha { opacity: 0.28; }
+
+.estrela { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px rgba(180, 220, 255, 0.8); }
+.lua {
+  position: absolute; left: 84%; top: 36px; width: 112px; height: 112px; border-radius: 50%;
+  background:
+    radial-gradient(circle at 66% 38%, rgba(140, 170, 210, 0.45) 0 9%, transparent 11%),
+    radial-gradient(circle at 42% 68%, rgba(140, 170, 210, 0.4) 0 13%, transparent 15%),
+    radial-gradient(circle at 72% 70%, rgba(140, 170, 210, 0.35) 0 6%, transparent 8%),
+    radial-gradient(circle at 34% 30%, #ffffff, #e4f1ff 55%, #b9d3f2 100%);
+  box-shadow: 0 0 30px 8px rgba(190, 225, 255, 0.55), 0 0 110px 40px rgba(90, 160, 255, 0.3);
+}
+.nuvem { position: absolute; width: 300px; height: auto; fill: url(#brilho-nuvem); opacity: 0.55; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .estrela { animation: piscar 4s ease-in-out infinite; }
+  @keyframes piscar { 50% { opacity: 0.3; } }
+}
+
+.botao-tema { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 50%; background: rgba(255, 255, 255, 0.3); color: var(--tinta); cursor: pointer; }
+.botao-tema .sol, [data-tema='escuro'] .botao-tema .meia-lua { display: none; }
+[data-tema='escuro'] .botao-tema .sol { display: block; }
+
+/* Estrelas cadentes e vaga-lumes: só existem com movimento liberado no sistema. */
+.cadente, .vagalume { position: absolute; display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cadente {
+    display: block; width: 140px; height: 2px; border-radius: 2px; opacity: 0;
+    background: linear-gradient(90deg, transparent, rgba(190, 225, 255, 0.7), #fff);
+    filter: drop-shadow(0 0 4px #bfe2ff);
+    animation: cair 9s linear infinite;
+  }
+  /* Risca o céu no começo do ciclo e fica invisível no restante. */
+  @keyframes cair {
+    0% { opacity: 0; transform: rotate(24deg) translateX(0); }
+    2% { opacity: 1; }
+    11% { opacity: 0; transform: rotate(24deg) translateX(460px); }
+    100% { opacity: 0; transform: rotate(24deg) translateX(460px); }
+  }
+
+  .vagalume {
+    display: block; width: 6px; height: 6px; border-radius: 50%; background: #f4ffa8;
+    box-shadow: 0 0 8px 3px rgba(220, 255, 110, 0.75), 0 0 20px 8px rgba(160, 255, 90, 0.25);
+    animation: voar 11s ease-in-out infinite, brilhar 2.8s ease-in-out infinite;
+  }
+  @keyframes voar {
+    25% { translate: 26px -34px; }
+    50% { translate: -14px -52px; }
+    75% { translate: -32px -16px; }
+  }
+  @keyframes brilhar { 50% { opacity: 0.15; } }
+}

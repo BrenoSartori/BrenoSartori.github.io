@@ -1,35 +1,135 @@
 ---
 import Base from '../layouts/Base.astro';
+import Capa from '../components/Capa.astro';
 import { CATEGORIAS } from '../site';
-import { SITE } from '../site';
 import { formatarData, listarPosts } from '../posts';
 
 const posts = await listarPosts();
 ---
 <Base>
-  <section class="destaque vidro">
-    <h1>Projetos, livros e devaneios</h1>
-    <p>{SITE.frase}</p>
-  </section>
 
-  <div class="filtros vidro" role="group" aria-label="Filtrar por categoria">
+<section style="position: relative; border: 1px solid rgba(111,243,228,.22); padding: 88px 6% 64px; background: radial-gradient(ellipse at 70% 40%, rgba(31,148,139,.2), transparent 65%)">
+<div aria-hidden="true" style="position: absolute; left: -1px; top: -1px; width: 28px; height: 28px; border-left: 3px solid #6ff3e4; border-top: 3px solid #6ff3e4"></div>
+<div aria-hidden="true" style="position: absolute; right: -1px; top: -1px; width: 28px; height: 28px; border-right: 3px solid #6ff3e4; border-top: 3px solid #6ff3e4"></div>
+<div aria-hidden="true" style="position: absolute; left: -1px; bottom: -1px; width: 28px; height: 28px; border-left: 3px solid #6ff3e4; border-bottom: 3px solid #6ff3e4"></div>
+<div aria-hidden="true" style="position: absolute; right: -1px; bottom: -1px; width: 28px; height: 28px; border-right: 3px solid #6ff3e4; border-bottom: 3px solid #6ff3e4"></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 min(560px, 100%); min-width: 0">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: .24em; color: #ffbd59">SEQ. 001 // IDENTIFICAÇÃO</p>
+<h1 style="margin: 20px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: clamp(34px, 5.4vw, 64px); line-height: 1; letter-spacing: .06em; color: #effffc; text-shadow: -2px 0 rgba(255,70,70,.4), 2px 0 rgba(60,200,255,.45), 0 0 28px rgba(111,243,228,.55)"><span translate="no">BRENO SARTORI</span><span aria-hidden="true" class="anim cursor">_</span></h1>
+<p style="margin: 28px 0 0; font-size: 22px; line-height: 1.5; max-width: 46ch">Trabalho com gestão de projetos, BI e IA. Aqui eu guardo o que faço, o que leio e o que fico pensando.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: .14em">
+<a class="btn-primario" href="#projetos" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; text-decoration: none; font-weight: 500">VER PROJETOS</a>
+<a href="#contato" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 1px solid rgba(111,243,228,.55); text-decoration: none">FALAR COMIGO</a>
+</div>
+</div>
+<figure style="margin: 0 auto; box-sizing: border-box; flex: 0 1 300px; max-width: 100%; border: 1px solid rgba(111,243,228,.4); padding: 10px; background: rgba(7,30,28,.85); font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .16em; color: #8cbcb6">
+<div style="display: flex; justify-content: space-between; gap: 8px; padding-bottom: 8px"><span>SN: BS - 001</span><span>PERFIL</span></div>
+<img src="/retrato.jpg" alt="Retrato de Breno Sartori" width="640" height="800" fetchpriority="high" style="display: block; width: 100%; height: auto">
+<figcaption style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding-top: 8px"><span>FRONTAL</span><span style="color: #ffbd59">EM ATIVIDADE</span></figcaption>
+</figure>
+</div>
+<svg aria-hidden="true" viewBox="0 0 1000 70" preserveAspectRatio="none" style="display: block; width: 100%; height: 70px; margin-top: 56px"><path d="M0 52H170L195 48L225 8L245 30L265 20L290 44L320 38L355 54H560L580 40L600 57L625 50H1000" fill="none" stroke="#6ff3e4" stroke-opacity=".75" stroke-width="1.5"></path><path d="M0 68H1000" stroke="#6ff3e4" stroke-opacity=".25" stroke-dasharray="2 8"></path></svg>
+</section>
+
+<section id="projetos" style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: baseline; gap: 18px; border-bottom: 1px solid rgba(111,243,228,.3); padding-bottom: 12px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #ffbd59">01</span>
+<h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: 34px; letter-spacing: .14em; color: #effffc">BANCO DE PROJETOS</h2>
+</div>
+<article style="display: flex; flex-wrap: wrap; border: 1px solid rgba(111,243,228,.3); background: rgba(7,30,28,.85)">
+<div style="flex: 1 1 260px; min-height: 260px; position: relative; border-right: 1px solid rgba(111,243,228,.2); display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 50%, rgba(255,189,89,.12), transparent 70%)">
+<svg aria-hidden="true" viewBox="0 0 220 180" style="width: 80%; max-width: 260px" fill="none"><g stroke="#6ff3e4" stroke-opacity=".45"><path d="M20 35C100 35 110 90 184 90M20 65C100 65 110 90 184 90M20 95C100 95 110 90 184 90M20 125C100 125 110 90 184 90M20 155C100 155 110 90 184 90"></path></g><g fill="#6ff3e4"><rect x="10" y="29" width="12" height="12"></rect><rect x="10" y="59" width="12" height="12"></rect><rect x="10" y="89" width="12" height="12"></rect><rect x="10" y="119" width="12" height="12"></rect><rect x="10" y="149" width="12" height="12"></rect></g><rect x="184" y="74" width="30" height="32" fill="#ffbd59"></rect><rect x="174" y="64" width="44" height="52" stroke="#ffbd59" stroke-opacity=".4"></rect></svg>
+</div>
+<div style="flex: 2 1 340px; padding: 36px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .18em; color: #8cbcb6">REG. 001 · DEZ 2026 · <span style="color: #ffbd59">ATIVO</span></p>
+<h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: 32px; letter-spacing: .06em; color: #effffc" translate="no">PBI DOC SKILL</h3>
+<p style="margin: 0; font-size: 19px; line-height: 1.65; max-width: 54ch">Skill para o Claude Code que documenta um modelo do Power BI em um arquivo Word, com linguagem técnica e de negócio, origens dos dados e boas práticas.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em">
+<li translate="no" style="border: 1px solid rgba(111,243,228,.35); padding: 6px 10px">POWER BI</li>
+<li translate="no" style="border: 1px solid rgba(111,243,228,.35); padding: 6px 10px">CLAUDE CODE</li>
+<li style="border: 1px solid rgba(111,243,228,.35); padding: 6px 10px">IA</li>
+</ul>
+<a href="https://github.com/BrenoSartori/pbi-doc-skill" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: .14em">ABRIR NO GITHUB &gt;</a>
+</div>
+</article>
+</section>
+
+<section id="sobre" style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: baseline; gap: 18px; border-bottom: 1px solid rgba(111,243,228,.3); padding-bottom: 12px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #ffbd59">02</span>
+<h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: 34px; letter-spacing: .14em; color: #effffc">FICHA</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; border: 1px solid rgba(111,243,228,.3); background: rgba(7,30,28,.85)">
+<dl style="flex: 1 1 280px; margin: 0; padding: 32px; display: flex; flex-direction: column; gap: 22px; border-right: 1px solid rgba(111,243,228,.2); font-family: 'IBM Plex Mono', monospace">
+<div><dt style="font-size: 11px; letter-spacing: .2em; color: #8cbcb6">NOME</dt><dd style="margin: 6px 0 0; font-size: 15px; color: #effffc">Breno Sartori</dd></div>
+<div><dt style="font-size: 11px; letter-spacing: .2em; color: #8cbcb6">ÁREA</dt><dd style="margin: 6px 0 0; font-size: 15px; color: #effffc">Projetos / Business Intelligence / Inteligência Artificial</dd></div>
+<div><dt style="font-size: 11px; letter-spacing: .2em; color: #8cbcb6">EM ESTUDO</dt><dd style="margin: 6px 0 0; font-size: 15px; color: #effffc">Inteligência artificial</dd></div>
+<div><dt style="font-size: 11px; letter-spacing: .2em; color: #8cbcb6">LEITURAS</dt><dd style="margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: #effffc">Ficção científica, fantasia, filosofia, clássicos</dd></div>
+<div><dt style="font-size: 11px; letter-spacing: .2em; color: #8cbcb6">COMPANHIA</dt><dd style="margin: 6px 0 0; font-size: 15px; color: #ffbd59">Hannah</dd></div>
+</dl>
+<div style="flex: 2 1 340px; padding: 32px 36px; display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.75">
+<p style="margin: 0">Gosto de ler e de estudar por conta própria, ultimamente sobre IA. Sou de ficar na minha, de preferência com a Hannah, minha cachorrinha.</p>
+<p style="margin: 0">Penso muito sobre as mudanças que a IA vai trazer para a vida das pessoas: quais serão benéficas, quais não, e como vão acontecer.</p>
+<p style="margin: 0">Sou muito introvertido, e este arquivo pessoal me pareceu uma boa forma de publicar o que penso e faço. Também é um jeito de colocar em prática o que estou aprendendo com IA.</p>
+</div>
+</div>
+</section>
+
+<section id="textos" style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: baseline; gap: 18px; border-bottom: 1px solid rgba(111,243,228,.3); padding-bottom: 12px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #ffbd59">03</span>
+<h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: 34px; letter-spacing: .14em; color: #effffc">REGISTROS</h2>
+</div>
+{posts.length > 0 && (
+  <div class="filtros" role="group" aria-label="Filtrar por categoria">
     {['Tudo', ...CATEGORIAS].map((nome) => (
       <button type="button" data-filtro={nome} aria-pressed={nome === 'Tudo' ? 'true' : 'false'}>{nome}</button>
     ))}
   </div>
-
+)}
+{posts.length > 0 && (
   <div class="grade">
     {posts.map((post) => (
-      <article class="cartao vidro" data-categoria={post.data.categoria}>
-        <div class="capa" aria-hidden="true"></div>
-        <p class="meta"><span>{post.data.categoria}{post.data.rascunho && ' · rascunho'}</span><span>{formatarData(post.data.data)}</span></p>
-        <h2><a href={`/posts/${post.id}/`}>{post.data.titulo}</a></h2>
-        <p>{post.data.resumo}</p>
+      <article class="cartao" data-categoria={post.data.categoria}>
+        <Capa categoria={post.data.categoria} />
+        <div class="cartao-texto">
+          <p class="meta">{post.data.categoria} · {formatarData(post.data.data)}{post.data.rascunho && ' · rascunho'}</p>
+          <h3><a href={`/posts/${post.id}/`}>{post.data.titulo}</a></h3>
+          <p>{post.data.resumo}</p>
+        </div>
       </article>
     ))}
   </div>
+)}
+<div class="vazio" id="vazio" hidden={posts.length > 0}>
+  <p class="vazio-status" aria-live="polite">0 REGISTROS // AGUARDANDO TRANSMISSÃO</p>
+  <p class="vazio-frase">Os primeiros textos estão a caminho.</p>
+</div>
+</section>
 
-  <p class="rodape vidro" id="vazio" hidden={posts.length > 0}>Os primeiros textos estão a caminho.</p>
+<section id="contato" style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: baseline; gap: 18px; border-bottom: 1px solid rgba(111,243,228,.3); padding-bottom: 12px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #ffbd59">04</span>
+<h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: 34px; letter-spacing: .14em; color: #effffc">CANAIS</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; font-family: 'IBM Plex Mono', monospace">
+<a href="https://github.com/BrenoSartori" target="_blank" rel="noopener" style="display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 32px 20px; border: 1px solid rgba(111,243,228,.3); background: #020807; text-decoration: none; letter-spacing: .18em; font-size: 14px">
+<svg aria-hidden="true" viewBox="0 0 120 80" style="width: 120px" fill="none"><g stroke-width="5"><path d="M38 14L12 40L38 66" stroke="#ff5a4e"></path><path d="M70 10L50 70" stroke="#ffbd59"></path><path d="M82 14L108 40L82 66" stroke="#6ff3e4"></path></g></svg>
+CH.01 GITHUB
+</a>
+<a href="https://www.linkedin.com/in/brenosartori" target="_blank" rel="noopener" style="display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 32px 20px; border: 1px solid rgba(111,243,228,.3); background: #020807; text-decoration: none; letter-spacing: .18em; font-size: 14px">
+<svg aria-hidden="true" viewBox="0 0 120 80" style="width: 120px"><rect x="24" y="4" width="72" height="72" rx="8" fill="#2f8cff"></rect><text x="60" y="58" text-anchor="middle" font-family="Georgia, serif" font-size="48" fill="#f4ecc9">in</text><path d="M24 20H96M24 36H96M24 52H96M24 68H96" stroke="#020807" stroke-opacity=".45" stroke-width="3"></path></svg>
+CH.02 LINKEDIN
+</a>
+<a href="https://brenosartori.github.io/rss.xml" target="_blank" rel="noopener" style="display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 32px 20px; border: 1px solid rgba(111,243,228,.3); background: #020807; text-decoration: none; letter-spacing: .18em; font-size: 14px">
+<svg aria-hidden="true" viewBox="0 0 120 80" style="width: 120px" fill="none" stroke-width="7"><circle cx="38" cy="66" r="8" fill="#f4ecc9"></circle><path d="M30 42A32 32 0 0 1 62 74" stroke="#ffbd59"></path><path d="M30 24A50 50 0 0 1 80 74" stroke="#ff8a3d"></path><path d="M30 6A68 68 0 0 1 98 74" stroke="#ff5a4e"></path></svg>
+CH.03 RSS
+</a>
+</div>
+</section>
+
+
 </Base>
 
 <script>
@@ -37,14 +137,24 @@ const posts = await listarPosts();
   const cartoes = document.querySelectorAll<HTMLElement>('.cartao');
   const vazio = document.getElementById('vazio')!;
 
-  botoes.forEach((botao) =>
-    botao.addEventListener('click', () => {
-      const filtro = botao.dataset.filtro;
-      botoes.forEach((b) => b.setAttribute('aria-pressed', String(b === botao)));
-      cartoes.forEach((c) => (c.hidden = filtro !== 'Tudo' && c.dataset.categoria !== filtro));
-      vazio.hidden = [...cartoes].some((c) => !c.hidden);
-      // Só muda o aviso quando há posts, mas nenhum na categoria escolhida.
-      if (cartoes.length) vazio.textContent = 'Ainda não há textos nesta categoria.';
-    }),
-  );
+  function aplicar(filtro: string) {
+    botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === filtro)));
+    cartoes.forEach((c) => (c.hidden = filtro !== 'Tudo' && c.dataset.categoria !== filtro));
+    vazio.hidden = [...cartoes].some((c) => !c.hidden);
+    vazio.querySelector(".vazio-status")!.textContent = "0 REGISTROS EM [" + filtro.toUpperCase() + "]";
+    vazio.querySelector(".vazio-frase")!.textContent = "Ainda não há textos nesta categoria.";
+  }
+
+  if (botoes.length) {
+    const inicial = new URLSearchParams(location.search).get('filtro');
+    if ([...botoes].some((b) => b.dataset.filtro === inicial)) aplicar(inicial!);
+    botoes.forEach((botao) =>
+      botao.addEventListener('click', () => {
+        const url = new URL(location.href);
+        url.searchParams.set('filtro', botao.dataset.filtro!);
+        history.replaceState(null, '', url);
+        aplicar(botao.dataset.filtro!);
+      }),
+    );
+  }
 </script>

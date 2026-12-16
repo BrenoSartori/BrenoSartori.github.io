@@ -1,18 +1,19 @@
 ---
-import '@fontsource/nunito-sans/400.css';
-import '@fontsource/nunito-sans/400-italic.css';
-import '@fontsource/nunito-sans/700.css';
-import '@fontsource/nunito-sans/800.css';
+import '@fontsource/chakra-petch/500.css';
+import '@fontsource/chakra-petch/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/400-italic.css';
+import '@fontsource/ibm-plex-sans/500.css';
 import '../styles/global.css';
-import '../styles/noite.css';
 import { SITE } from '../site';
 
 interface Props { titulo?: string; descricao?: string }
 const { titulo, descricao = SITE.frase } = Astro.props;
-const inicio = Astro.url.pathname === '/';
 const tituloPagina = titulo ? `${titulo} · ${SITE.nome}` : SITE.nome;
 const endereco = new URL(Astro.url.pathname, Astro.site);
-const imagem = new URL('/og.png', Astro.site);
+const imagem = new URL('/og.png?v=2', Astro.site);
 
 // O GitHub Pages não permite cabeçalhos HTTP, então a política vai no HTML.
 // Vale só no site compilado: o servidor de desenvolvimento usa scripts embutidos.
@@ -25,19 +26,6 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
 ].join('; ');
-
-// Posições fixas, para as estrelas não mudarem a cada compilação.
-const sorteio = (i: number, semente: number) => (Math.sin(i * semente) * 43758.5453 % 1 + 1) % 1;
-const estrelas = Array.from({ length: 90 }, (_, i) => {
-  const tamanho = 1 + Math.round(sorteio(i + 1, 39.34) * 2);
-  return `left:${(sorteio(i + 1, 12.98) * 100).toFixed(2)}%;top:${(sorteio(i + 1, 78.23) * 75).toFixed(2)}%;width:${tamanho}px;height:${tamanho}px;animation-delay:-${(sorteio(i + 1, 4.14) * 4).toFixed(1)}s`;
-});
-// Atrasos diferentes para as cadentes não passarem juntas.
-const cadentes = ['left:1%;top:40px;animation-delay:1s', 'left:73%;top:280px;animation-delay:4s', 'left:3%;top:400px;animation-delay:7s'];
-// Os vaga-lumes ficam perto das colinas, no pé da página.
-const vagalumes = Array.from({ length: 22 }, (_, i) =>
-  `left:${(sorteio(i + 1, 51.7) * 98).toFixed(2)}%;bottom:${Math.round(20 + sorteio(i + 1, 27.3) * 300)}px;animation-delay:-${(sorteio(i + 1, 9.1) * 11).toFixed(1)}s,-${(sorteio(i + 1, 3.3) * 3).toFixed(1)}s`);
-const nuvens = ['left:-4%;top:250px', 'left:74%;top:420px;width:380px', 'left:8%;top:760px;width:260px'];
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -46,13 +34,12 @@ const nuvens = ['left:-4%;top:250px', 'left:74%;top:420px;width:380px', 'left:8%
     {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#04100f" />
     <meta name="description" content={descricao} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <link rel="alternate" type="application/rss+xml" title={SITE.nome} href="/rss.xml" />
-    <script is:inline src="/tema.js"></script>
     <title>{tituloPagina}</title>
     <link rel="canonical" href={endereco} />
-    <!-- Prévia do link no LinkedIn e em outras redes. -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content={SITE.nome} />
@@ -66,45 +53,37 @@ const nuvens = ['left:-4%;top:250px', 'left:74%;top:420px;width:380px', 'left:8%
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <div class="pagina">
-      <div class="cenario" aria-hidden="true">
-        <div class="noite">
-          {estrelas.map((estilo) => <span class="estrela" style={estilo} />)}
-          <div class="lua"></div>
-          {cadentes.map((estilo) => <span class="cadente" style={estilo} />)}
-          <svg width="0" height="0"><defs><linearGradient id="brilho-nuvem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ff" /><stop offset="1" stop-color="#3a62b0" stop-opacity="0.25" /></linearGradient></defs></svg>
-          {nuvens.map((estilo) => (
-            <svg class="nuvem" style={estilo} viewBox="0 0 200 90"><path d="M30 78C8 78 2 52 26 46C24 24 56 14 72 32C82 2 134 4 140 38C164 26 190 44 178 60C202 62 196 78 176 78Z" /></svg>
-          ))}
-        </div>
-        <svg class="onda" viewBox="0 0 1280 900" preserveAspectRatio="none"><path d="M0 300C260 140 520 460 820 290S1140 150 1280 230V330C1100 250 960 380 760 420S260 280 0 420Z" class="onda-alta" fill="rgba(255,255,255,.45)"/><path d="M0 520C300 380 640 700 960 520S1200 430 1280 470V540C1080 520 900 700 620 660S220 520 0 640Z" class="onda-baixa" fill="rgba(110,235,200,.45)"/></svg>
-        <svg class="colina" viewBox="0 0 1280 360" preserveAspectRatio="none"><path d="M0 190C240 60 470 90 700 200S1100 110 1280 80V360H0Z" class="colina-fundo" fill="#8fd63f"/><path d="M0 280C300 170 620 240 860 280S1160 200 1280 210V360H0Z" class="colina-frente" fill="#4fae2c"/></svg>
-        <div class="noite">{vagalumes.map((estilo) => <span class="vagalume" style={estilo} />)}</div>
-        <div class="bolha" style="left:4%;top:90px;width:120px;height:120px"></div>
-        <div class="bolha" style="left:82%;top:180px;width:180px;height:180px"></div>
-        <div class="bolha" style="left:3%;top:620px;width:72px;height:72px"></div>
-        <div class="bolha" style="left:90%;top:860px;width:100px;height:100px"></div>
-      </div>
-      <div class="conteudo">
-        <header class="topo vidro">
-          <a class="marca" href="/">{SITE.nome}</a>
-          <nav>
-            <a href="/" aria-current={inicio ? 'page' : undefined}>Início</a>
-            <a href="#sobre">Sobre</a>
-            <button type="button" class="botao-tema" aria-label="Modo escuro" aria-pressed="false">
-              <svg class="meia-lua" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" /></svg>
-              <svg class="sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19" /></svg>
-            </button>
-          </nav>
-        </header>
-        <main>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="fundo">
+      <div aria-hidden="true" class="linhas"></div>
+      <div aria-hidden="true" class="anim varredura"><div></div></div>
+      <div class="moldura">
+        <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid rgba(111,243,228,.3); padding: 6px 8px 6px 18px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: .14em">
+<span style="color: #6ff3e4">BS // ARQUIVO PESSOAL</span>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="/#projetos" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none">01 PROJETOS</a>
+<a href="/#sobre" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none">02 SOBRE</a>
+<a href="/#textos" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none">03 TEXTOS</a>
+<a href="/#contato" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none">04 CONTATO</a>
+</nav>
+</header>
+        <main id="conteudo">
           <slot />
         </main>
-        <footer class="rodape vidro" id="sobre">
-          <h2>Sobre</h2>
-          {SITE.sobre.map((paragrafo) => <p>{paragrafo}</p>)}
+        <footer class="rodape">
+          <span>© 2026 <span translate="no">BRENO SARTORI</span></span>
+          <button type="button" id="pausar">PAUSAR EFEITOS</button>
+          <span>FIM DA TRANSMISSÃO</span>
         </footer>
       </div>
     </div>
   </body>
 </html>
+
+<script>
+  const botao = document.getElementById('pausar')!;
+  botao.addEventListener('click', () => {
+    const pausado = document.documentElement.toggleAttribute('data-pausado');
+    botao.textContent = pausado ? 'RETOMAR EFEITOS' : 'PAUSAR EFEITOS';
+  });
+</script>

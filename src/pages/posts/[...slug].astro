@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Capa from '../../components/Capa.astro';
 import { formatarData, listarPosts } from '../../posts';
 
 export async function getStaticPaths() {
@@ -12,11 +13,11 @@ const { titulo, resumo, data, categoria, tags, autor, nota } = post.data;
 const { Content } = await render(post);
 ---
 <Base titulo={titulo} descricao={resumo}>
-  <article class="leitura vidro" data-categoria={categoria}>
-    <p class="meta"><span>{categoria}</span><span>{formatarData(data)}</span></p>
+  <article class="leitura">
+    <p class="meta">{categoria} · {formatarData(data)}</p>
     <h1>{titulo}</h1>
     {autor && <p><strong>{autor}</strong>{nota !== undefined && ` · nota ${nota} de 5`}</p>}
-    <div class="capa" aria-hidden="true"></div>
+    <Capa categoria={categoria} />
     <div class="texto"><Content /></div>
     <ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>
   </article>

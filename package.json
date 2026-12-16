@@ -7,9 +7,12 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "sh scripts/verificar-rascunhos.sh",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "backup": "cd src/content/posts/rascunhos && git add -A && { git diff --cached --quiet || git commit -qm \"Backup dos rascunhos\"; } && git push -u origin main"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
